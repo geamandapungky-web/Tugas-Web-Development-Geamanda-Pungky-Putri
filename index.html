@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi, Johanda Ratam!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Caveat:wght@400;700&display=swap');
+        
+        :root {
+            --bg-color: #fcfdfa;
+            --forest-green: #1a2e26;
+            --sage-green: #4a5d4e;
+            --accent-green: #8da390;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--bg-color);
+            color: var(--forest-green);
+            overflow-x: hidden;
+            letter-spacing: 0.02em;
+        }
+
+        .font-serif-display { font-family: 'Playfair Display', serif; }
+        .font-handwritten { font-family: 'Caveat', cursive; }
+
+        /* Washi Tape Effect */
+        .washi-tape {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 100px;
+            height: 30px;
+            background: rgba(141, 163, 144, 0.4);
+            backdrop-filter: blur(2px);
+            z-index: 10;
+            border-left: 2px dashed rgba(255,255,255,0.3);
+            border-right: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        /* Polaroid Scrapbook Style */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 45px 12px;
+            box-shadow: 0 15px 35px rgba(26, 46, 38, 0.08);
+            transition: all 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(10%) contrast(105%) brightness(95%);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) translateY(-10px) !important;
+            box-shadow: 0 30px 60px rgba(26, 46, 38, 0.15);
+            z-index: 100 !important;
+        }
+
+        .polaroid-caption {
+            font-family: 'Caveat', cursive;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 1.6rem;
+            color: var(--sage-green);
+            line-height: 1;
+        }
+
+        /* Grid Layout yang lebih 'Berantakan' Estetik */
+        .scrapbook-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Mapping foto-foto agar terlihat overlapping */
+        .item-1 { grid-column: 1 / span 6; grid-row: 1 / span 8; z-index: 5; }
+        .item-2 { grid-column: 7 / span 5; grid-row: 2 / span 5; z-index: 2; margin-top: 40px; }
+        .item-3 { grid-column: 2 / span 4; grid-row: 9 / span 4; z-index: 10; margin-top: -60px; }
+        .item-4 { grid-column: 6 / span 3; grid-row: 8 / span 4; z-index: 3; }
+        .item-5 { grid-column: 9 / span 4; grid-row: 7 / span 6; z-index: 8; }
+        .item-6 { grid-column: 1 / span 3; grid-row: 13 / span 4; z-index: 4; }
+        .item-7 { grid-column: 4 / span 5; grid-row: 13 / span 6; z-index: 12; }
+        .item-8 { grid-column: 9 / span 3; grid-row: 13 / span 4; z-index: 5; }
+        .item-9 { grid-column: 2 / span 3; grid-row: 18 / span 4; z-index: 2; }
+        .item-10 { grid-column: 6 / span 6; grid-row: 19 / span 6; z-index: 6; }
+        .item-11 { grid-column: 1 / span 4; grid-row: 22 / span 5; z-index: 15; }
+        .item-12 { grid-column: 6 / span 3; grid-row: 25 / span 4; z-index: 4; }
+        .item-13 { grid-column: 9 / span 4; grid-row: 25 / span 5; z-index: 10; margin-left: -20px; }
+
+        @media (max-width: 768px) {
+            .scrapbook-container { display: flex; flex-direction: column; padding: 0 20px; }
+            .item { margin: 20px 0 !important; transform: rotate(0deg) !important; }
+        }
+
+        /* Background Textures */
+        .bg-ornament {
+            position: absolute;
+            font-family: 'Playfair Display';
+            font-size: 12vw;
+            color: rgba(26, 46, 38, 0.03);
+            pointer-events: none;
+            user-select: none;
+            z-index: -1;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Ornamen Latar Belakang -->
+    <div class="bg-ornament top-0 -left-10">Johanda</div>
+    <div class="bg-ornament bottom-0 -right-10">Ratam</div>
+
+    <!-- Music Player (Elegant Version) -->
+    <div class="fixed top-8 right-8 z-[200] flex items-center gap-4 bg-white/50 backdrop-blur-md px-4 py-2 rounded-full border border-emerald-900/10">
+        <div class="flex flex-col items-end">
+            <span class="text-[9px] uppercase tracking-[0.3em] font-bold text-emerald-900/40">Melody of Us</span>
+            <span class="text-xs font-serif-display italic">So Easy (To Fall In Love).mp3</span>
+        </div>
+        <div class="w-8 h-8 rounded-full border-2 border-emerald-900/20 flex items-center justify-center">
+            <i data-lucide="play" class="w-3 h-3 text-emerald-900"></i>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-6">
+        <div class="overflow-hidden mb-4">
+            <p class="text-xs uppercase tracking-[0.6em] font-bold text-emerald-800/60" data-aos="fade-up">Selamat datang<3</p>
+        </div>
+        <!-- Judul diperbesar ukurannya sedikit -->
+        <h1 class="text-6xl md:text-8xl font-serif-display leading-tight mb-6" data-aos="fade-up" data-aos-delay="200">
+            Di Kilas Balik <br> <span class="italic font-normal">Kita :)</span>
+        </h1>
+        <div class="w-20 h-px bg-emerald-900/20 mb-8" data-aos="zoom-in"></div>
+        <p class="max-w-md mx-auto text-lg font-light italic text-emerald-800/70" data-aos="fade-up" data-aos-delay="400">
+            Terima kasih sudah cek tugas aku yah HAHAH :)
+        </p>
+    </section>
+
+    <!-- The Scrapbook Gallery -->
+    <section class="py-20 pb-40">
+        <div class="scrapbook-container">
+            
+            <!-- Photo 1 -->
+            <div class="item item-1" data-aos="fade-right" style="transform: rotate(-2deg);">
+                <div class="washi-tape"></div>
+                <div class="polaroid">
+                    <img src="D.jpeg" onerror="this.src='https://placehold.co/800x1000/fff/2d4a3e?text=Foto+Utama'">
+                    <div class="polaroid-caption">hmmm, kayaknya ini foto kita yang paling proper ya HAHAH walaupun kayak KTP bgt :)</div>
+                </div>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="item item-2" data-aos="fade-left" style="transform: rotate(3deg);">
+                <div class="polaroid">
+                    <img src="A.jpeg" onerror="this.src='https://placehold.co/400x500/fff/2d4a3e?text=02'">
+                    <div class="polaroid-caption">dipap orang ganteng, ak blg kayak suka bgt akhirnya dijadiin PP hwe lucu amat?</div>
+                </div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="item item-3" data-aos="zoom-in" style="transform: rotate(-4deg);">
+                <div class="washi-tape" style="background: rgba(74, 93, 78, 0.3);"></div>
+                <div class="polaroid">
+                    <img src="M.jpeg" onerror="this.src='https://placehold.co/400x400/fff/2d4a3e?text=03'">
+                    <div class="polaroid-caption">siapa inget kucing ini.. HAHAH jaman pdkt pap pap kucing, itu trik km nyari topik y!?!</div>
+                </div>
+            </div>
+
+            <!-- Photo 4 -->
+            <div class="item item-4" data-aos="fade-up" style="transform: rotate(2deg);">
+                <div class="polaroid">
+                    <img src="L.jpeg" onerror="this.src='https://placehold.co/400x400/fff/2d4a3e?text=04'">
+                    <div class="polaroid-caption">kak munduran dong cakepnya kebangetan</div>
+                </div>
+            </div>
+
+            <!-- Photo 5 -->
+            <div class="item item-5" data-aos="fade-left" style="transform: rotate(-1deg);">
+                <div class="washi-tape"></div>
+                <div class="polaroid">
+                    <img src="C.jpeg" onerror="this.src='https://placehold.co/600x800/fff/2d4a3e?text=05'">
+                    <div class="polaroid-caption">dipap in alya wkwkw keinget bgt disuru rating aku... jawabannya berapa??! WKWKKW</div>
+                </div>
+            </div>
+
+            <!-- Photo 6 -->
+            <div class="item item-6" data-aos="fade-right" style="transform: rotate(5deg);">
+                <div class="polaroid">
+                    <img src="E.jpeg"this.src='https://placehold.co/800x800/fff/2d4a3e?text=06'">
+                    <div class="polaroid-caption">ditemenin nugas, dibantuin nyari fotocopy segala hal, makasih ya sayang!</div>
+                </div>
+            </div>
+
+            <!-- Photo 7 -->
+            <div class="item item-7" data-aos="fade-up" style="transform: rotate(-2deg);">
+                <div class="washi-tape"></div>
+                <div class="polaroid">
+                    <img src="G.jpeg" onerror="this.src='https://placehold.co/400x400/fff/2d4a3e?text=07'">
+                    <div class="polaroid-caption">ini waktu kita ke FM Trinity Tower pertama kalinya!</div>
+                </div>
+            </div>
+
+            <!-- Photo 8 -->
+            <div class="item item-8" data-aos="fade-left" style="transform: rotate(4deg);">
+                <div class="polaroid">
+                    <img src="K.jpeg" onerror="this.src='https://placehold.co/400x600/fff/2d4a3e?text=08'">
+                    <div class="polaroid-caption">suka banget sama foto ini....ngefans....</div>
+                </div>
+            </div>
+
+            <!-- Photo 9 -->
+            <div class="item item-9" data-aos="zoom-in" style="transform: rotate(-3deg);">
+                <div class="polaroid">
+                    <img src="F.jpeg" onerror="this.src='https://placehold.co/400x400/fff/2d4a3e?text=09'">
+                    <div class="polaroid-caption">ini lucuk, aku lagi laper akhirnya disuapin makanan dan malah disuruh bawa lagi HUA I LOVE NASI</div>
+                </div>
+            </div>
+
+            <!-- Photo 10 -->
+            <div class="item item-10" data-aos="fade-up" style="transform: rotate(1deg);">
+                <div class="washi-tape" style="width: 150px;"></div>
+                <div class="polaroid">
+                    <img src="I.jpeg" onerror="this.src='https://placehold.co/600x400/fff/2d4a3e?text=10'">
+                    <div class="polaroid-caption">HWE ini lucuk! gaada angin gaada ujan ngasi ak ini<3 gemasss! I LOVE YOUUUUUUUUU!</div>
+                </div>
+            </div>
+
+            <!-- Photo 11 -->
+            <div class="item item-11" data-aos="fade-right" style="transform: rotate(-5deg);">
+                <div class="polaroid">
+                    <img src="B.jpeg" onerror="this.src='https://placehold.co/500x700/fff/2d4a3e?text=11'">
+                    <div class="polaroid-caption">ini kita waktu pertama main heheh</div>
+                </div>
+            </div>
+
+            <!-- Photo 12 -->
+            <div class="item item-12" data-aos="fade-up" style="transform: rotate(2deg);">
+                <div class="polaroid">
+                    <img src="H.jpeg" onerror="this.src='https://placehold.co/400x400/fff/2d4a3e?text=12'">
+                    <div class="polaroid-caption">WOI GUE SELAKU FOTOGRAFER YANG FOTOIN GMN Y!?!? EMG BLEH SEGANTENG ITU KAK?</div>
+                </div>
+            </div>
+
+            <!-- Photo 13 -->
+            <div class="item item-13" data-aos="fade-left" style="transform: rotate(-3deg);">
+                <div class="washi-tape"></div>
+                <div class="polaroid">
+                    <img src="J.jpeg" onerror="this.src='https://placehold.co/500x600/fff/2d4a3e?text=13'">
+                    <div class="polaroid-caption">menutup waktu main kita di tahun 2025 hehe</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Letters Section -->
+    <section class="py-40 bg-[#f4f7f1]">
+        <div class="max-w-2xl mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-serif-display italic mb-12">Dear Johan,</h2>
+            <div class="space-y-6 text-xl font-light leading-relaxed text-emerald-900/80">
+                <p>Terima kasih banyak selalu ada untuk aku, di kala aku sedih/seneng.. terima kasih sudah selalu sabar menghadapi berbagai kelakuan aku yang aneh-aneh. Aku sangat amat bangga dengan kamu, semua proses yang kamu laluin, kamu hebat hihi! selalu hebat dan akan terus hebat. Jaga kesehatan kamu yaah! aku gabisa deh rasanya kalo kamu sakit, rasanya ga tenang di aku..</p>
+                <p>Semoga di tahun berikutnya kamu punya kepribadian yang lebih baik ya sayang! Kamu tau aku sayang kamu :) Mohon maaf gea masih banyak kurangnya untuk kamu yaa.. aku harap kamu mau memaafkan aku huhu, semoga kedepannya jadi lebih baik yaa!</p>                
+                <p>Selalu jadi Johan yang aku kenal ya sayang! Aku cinta kamuuu!</p>
+            </div>
+            <div class="mt-16 inline-block border-b border-emerald-900/30 pb-2">
+                <span class="font-handwritten text-5xl">Dari Gea, si cantik :p</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center">
+        <p class="text-[10px] uppercase tracking-[0.8em] font-bold opacity-30">Kilas Balik</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        AOS.init({ duration: 1500, once: true });
+
+        // Animasi floating subtle untuk polaroid
+        document.querySelectorAll('.item').forEach((item, index) => {
+            const delay = index * 0.2;
+            item.style.animation = `floating ${3 + Math.random() * 2}s ease-in-out infinite alternate`;
+            item.style.animationDelay = `${delay}s`;
+        });
+
+        // CSS Animation untuk floating
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floating {
+                0% { transform: translateY(0) rotate(var(--rot)); }
+                100% { transform: translateY(-10px) rotate(var(--rot)); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Atur variabel CSS rotasi per item
+        document.querySelectorAll('.item').forEach(item => {
+            const transform = item.style.transform;
+            const match = transform.match(/rotate\(([^)]+)\)/);
+            if (match) {
+                item.style.setProperty('--rot', match[1]);
+            } else {
+                item.style.setProperty('--rot', '0deg');
+            }
+        });
+    </script>
+</body>
+</html>
